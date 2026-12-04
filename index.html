@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inouat — Tecnologia, Inovação e Automação de Processos</title>
+  <meta name="description" content="Especialista em tecnologia, inovação e automação de processos. Conheça a Jornada Inouat, Jornada Kaizen e nossa Plataforma / App." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#07070c',
+            surface: '#0f0f18',
+            card: '#141422',
+            violetbrand: '#7c3aed',
+            violetglow: '#a78bfa'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased selection:bg-violet-600 selection:text-white">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 rounded-xl border border-violet-500/40 bg-[#141422]/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md">
+    <i data-lucide="check-circle-2" class="h-5 w-5 text-violet-400"></i>
+    <span id="toast-message">Ação concluída.</span>
+  </div>
+
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#07070c]/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#inicio" class="flex items-center gap-3 focus:outline-none">
+        <img src="assets/logo.png" alt="Logo Inouat" class="h-9 w-auto rounded-md object-contain" />
+        <span class="hidden text-xs font-medium tracking-widest text-violet-300/80 uppercase sm:inline">inouat.com.br</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-gray-300 md:flex">
+        <a href="#sobre" class="transition hover:text-white">Experiência</a>
+        <a href="#solucoes" class="transition hover:text-white">Soluções</a>
+        <a href="#diagnostico" class="transition hover:text-white">Diagnóstico IA</a>
+        <a href="#contato" class="transition hover:text-white">Contato</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="open-modal-nav" type="button" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-violet-600/25 transition hover:bg-violet-500">
+          <i data-lucide="calendar-clock" class="h-4 w-4"></i>
+          <span>Agendar um papo</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" class="inline-flex items-center justify-center rounded-lg border border-white/10 p-2 text-gray-300 hover:bg-white/5 md:hidden">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#0c0c14] px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-gray-300">
+        <a href="#sobre" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Experiência</a>
+        <a href="#solucoes" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Soluções</a>
+        <a href="#diagnostico" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Diagnóstico IA</a>
+        <a href="#contato" class="mobile-nav-link rounded-lg px-3 py-2 hover:bg-white/5 hover:text-white">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="inicio" class="relative overflow-hidden hero-glow pt-14 pb-20 sm:pt-20 sm:pb-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1.5 text-xs font-semibold text-violet-300">
+            <span class="h-2 w-2 animate-pulse rounded-full bg-violet-400"></span>
+            Tecnologia, Inovação &amp; Automação de Processos
+          </div>
+          <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl lg:leading-[1.1]">
+            Transformamos complexidade em <span class="gradient-text">escala inteligente</span>.
+          </h1>
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-gray-300 sm:text-lg">
+            Atuação consolidada em grandes projetos de tecnologia voltados a uma das indústrias que mais movimenta recursos no Brasil. Unimos inteligência artificial, engenharia de processos e posicionamento digital para destravar o próximo nível da sua operação.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <button id="open-modal-hero" type="button" class="inline-flex items-center gap-2.5 rounded-xl bg-violet-600 px-6 py-3.5 text-sm font-semibold text-white shadow-xl shadow-violet-600/30 transition hover:bg-violet-500">
+              <i data-lucide="message-square-plus" class="h-4 w-4"></i>
+              Agendar um papo estratégico
+            </button>
+            <a href="#solucoes" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-semibold text-gray-200 transition hover:border-violet-400/50 hover:bg-white/10">
+              Conhecer soluções
+              <i data-lucide="arrow-down-right" class="h-4 w-4 text-violet-400"></i>
+            </a>
+          </div>
+
+          <div class="mt-10 grid grid-cols-3 gap-4 border-t border-white/10 pt-8">
+            <div>
+              <p class="text-2xl font-bold text-white sm:text-3xl">IA + Fluxo</p>
+              <p class="mt-1 text-xs text-gray-400">Atendimento e vendas automatizados</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white sm:text-3xl">Kaizen</p>
+              <p class="mt-1 text-xs text-gray-400">Melhoria contínua guiada por dados</p>
+            </div>
+            <div>
+              <p class="text-2xl font-bold text-white sm:text-3xl">Escala</p>
+              <p class="mt-1 text-xs text-gray-400">Plataforma &amp; App sob medida</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="glass relative overflow-hidden rounded-3xl p-2.5 shadow-2xl shadow-violet-950/40">
+            <img src="assets/hero-automation.jpg" alt="Fluxo de automação e inteligência artificial Inouat" class="h-auto w-full rounded-2xl object-cover" />
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0b0b13]/90 px-4 py-3 text-xs text-gray-300">
+              <div class="flex items-center gap-2">
+                <i data-lucide="shield-check" class="h-4 w-4 text-violet-400"></i>
+                <span>Projetos de alta criticidade no mercado brasileiro</span>
+              </div>
+              <button id="open-modal-badge" type="button" class="font-semibold text-violet-400 hover:text-violet-300">
+                Detalhes sob conversa →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiência / Sobre -->
+  <section id="sobre" class="border-y border-white/10 bg-[#0b0b13] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="glass rounded-3xl p-7 sm:p-10 lg:p-12">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <span class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Lastro &amp; Confidencialidade</span>
+            <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
+              Experiência real em uma das indústrias que mais movimenta recursos no Brasil
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-gray-300 sm:text-base">
+              Não entregamos apenas código ou campanhas isoladas. Nossa trajetória foi construída dentro de grandes projetos de tecnologia, lidando com operações de alto volume, processos críticos e decisões estratégicas. Por respeito aos acordos de confidencialidade e à profundidade de cada operação, compartilhamos os bastidores e cases específicos apenas em conversa direta.
+            </p>
+          </div>
+          <div class="flex flex-col gap-4 lg:col-span-5">
+            <div class="rounded-2xl border border-white/10 bg-[#07070c]/80 p-5">
+              <div class="flex items-start gap-3.5">
+                <div class="rounded-xl bg-violet-600/20 p-2.5 text-violet-400">
+                  <i data-lucide="lock" class="h-5 w-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-semibold text-white">Mais detalhes só agendando um papo</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-gray-400">
+                    Apresentamos nossa arquitetura, metodologia e resultados aplicáveis ao seu cenário em uma reunião objetiva.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <button id="open-modal-sobre" type="button" class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-violet-500/40 bg-violet-600/15 px-5 py-3 text-sm font-semibold text-violet-200 transition hover:bg-violet-600 hover:text-white">
+              <i data-lucide="calendar" class="h-4 w-4"></i>
+              Quero agendar uma conversa
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soluções / Produtos -->
+  <section id="solucoes" class="py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Ecossistema de Produtos</span>
+        <h2 class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          Três frentes desenhadas para resolver, otimizar e escalar
+        </h2>
+        <p class="mt-3 text-sm text-gray-400 sm:text-base">
+          Explore cada solução abaixo para ver o que está incluído e como ela se conecta ao momento atual da sua empresa.
+        </p>
+      </div>
+
+      <!-- Interactive Product Tabs -->
+      <div class="mt-8 flex flex-wrap gap-3" role="tablist" aria-label="Produtos Inouat">
+        <button type="button" data-product="inouat" class="product-tab tab-active inline-flex items-center gap-2 rounded-xl border border-white/10 px-5 py-3 text-sm font-semibold transition">
+          <i data-lucide="sparkles" class="h-4 w-4"></i>
+          Jornada Inouat
+        </button>
+        <button type="button" data-product="kaizen" class="product-tab inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-gray-300 transition hover:bg-white/10">
+          <i data-lucide="refresh-cw" class="h-4 w-4"></i>
+          Jornada Kaizen
+        </button>
+        <button type="button" data-product="plataforma" class="product-tab inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-gray-300 transition hover:bg-white/10">
+          <i data-lucide="layers" class="h-4 w-4"></i>
+          Plataforma / App
+        </button>
+      </div>
+
+      <!-- Active Product Spotlight -->
+      <div id="product-spotlight" class="glass mt-6 overflow-hidden rounded-3xl p-6 sm:p-8 lg:p-10">
+        <!-- Populated dynamically by JS on load and tab click -->
+      </div>
+
+      <!-- All 3 Cards Overview -->
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <article class="glass glass-hover flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="mb-4 inline-flex rounded-xl bg-violet-600/20 p-3 text-violet-400">
+              <i data-lucide="bot" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Jornada Inouat</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Presença digital e máquina comercial integrada: site, automações no atendimento com IA (WhatsApp e Chat), scripts de venda, posicionamento e mídia paga.
+            </p>
+          </div>
+          <button type="button" data-select-product="inouat" class="card-select-btn mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-400 hover:text-violet-300">
+            Ver detalhes completos <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+        </article>
+
+        <article class="glass glass-hover flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="mb-4 inline-flex rounded-xl bg-violet-600/20 p-3 text-violet-400">
+              <i data-lucide="trending-up" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Jornada Kaizen</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Consultoria para aplicação da melhoria contínua no negócio utilizando a nossa ferramenta proprietária de IA para mapear gargalos e evoluir processos.
+            </p>
+          </div>
+          <button type="button" data-select-product="kaizen" class="card-select-btn mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-400 hover:text-violet-300">
+            Ver detalhes completos <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+        </article>
+
+        <article class="glass glass-hover flex flex-col justify-between rounded-2xl p-6">
+          <div>
+            <div class="mb-4 inline-flex rounded-xl bg-violet-600/20 p-3 text-violet-400">
+              <i data-lucide="cpu" class="h-6 w-6"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">Plataforma / App</h3>
+            <p class="mt-2 text-sm leading-relaxed text-gray-400">
+              Conectamos tecnologia à skill resolvedora de problemas do seu negócio para escalar sua entrega e ajudar muito mais pessoas e empresas.
+            </p>
+          </div>
+          <button type="button" data-select-product="plataforma" class="card-select-btn mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-violet-400 hover:text-violet-300">
+            Ver detalhes completos <i data-lucide="chevron-right" class="h-4 w-4"></i>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnóstico Interativo -->
+  <section id="diagnostico" class="border-t border-white/10 bg-[#0b0b13] py-16 sm:py-24">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Simulador Rápido</span>
+        <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">Qual jornada faz mais sentido agora?</h2>
+        <p class="mt-3 text-sm text-gray-400 sm:text-base">
+          Selecione o principal objetivo do seu negócio e receba uma recomendação imediata para levar para o nosso papo.
+        </p>
+      </div>
+
+      <div class="glass mt-10 rounded-3xl p-6 sm:p-8">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div>
+            <label class="block text-xs font-semibold tracking-wider text-gray-400 uppercase">1. Principal desafio hoje</label>
+            <div class="mt-3 flex flex-col gap-2.5" id="challenge-options">
+              <button type="button" data-challenge="vendas" class="challenge-btn rounded-xl border border-violet-500/60 bg-violet-600/20 px-4 py-3 text-left text-sm font-medium text-white transition">
+                Atrair clientes e automatizar WhatsApp / Chat com IA
+              </button>
+              <button type="button" data-challenge="processos" class="challenge-btn rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm font-medium text-gray-300 transition hover:bg-white/10">
+                Organizar processos e aplicar melhoria contínua com IA
+              </button>
+              <button type="button" data-challenge="escala" class="challenge-btn rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-left text-sm font-medium text-gray-300 transition hover:bg-white/10">
+                Transformar meu método em Plataforma ou App escalável
+              </button>
+            </div>
+
+            <label for="team-scale" class="mt-6 block text-xs font-semibold tracking-wider text-gray-400 uppercase">2. Momento da operação</label>
+            <select id="team-scale" class="mt-2 w-full rounded-xl border border-white/15 bg-[#07070c] px-4 py-3 text-sm text-white focus:border-violet-500 focus:outline-none">
+              <option value="Estruturando operação e tração inicial">Estruturando operação e tração inicial</option>
+              <option value="Operação em crescimento buscando automação">Operação em crescimento buscando automação</option>
+              <option value="Empresa consolidada buscando escala e eficiência">Empresa consolidada buscando escala e eficiência</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-violet-500/30 bg-[#07070c]/90 p-6">
+            <div>
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-violet-600/20 px-3 py-1 text-xs font-semibold text-violet-300">
+                <i data-lucide="wand-2" class="h-3.5 w-3.5"></i> Recomendação Inouat
+              </span>
+              <h3 id="diag-title" class="mt-4 text-2xl font-bold text-white">Jornada Inouat</h3>
+              <p id="diag-desc" class="mt-2 text-sm leading-relaxed text-gray-300">
+                Ideal para acelerar captação e conversão: estruturamos seu site, posicionamento, mídia paga, scripts de venda e atendimento inteligente no WhatsApp e Chat.
+              </p>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a id="diag-whatsapp-link" href="https://wa.me/5521966591457" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-violet-500">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Levar diagnóstico pro WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato & Footer -->
+  <footer id="contato" class="border-t border-white/10 bg-[#07070c] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <img src="assets/logo.png" alt="Logo Inouat" class="h-10 w-auto rounded-md object-contain" />
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-gray-400">
+            Especialista em tecnologia, inovação e automação de processos. Experiência em grandes projetos para escalar resultados reais.
+          </p>
+          <p class="mt-4 text-xs font-medium text-violet-400">inouat.com.br</p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2 lg:col-span-7">
+          <div class="glass rounded-2xl p-6">
+            <span class="text-xs font-semibold tracking-wider text-gray-400 uppercase">WhatsApp &amp; Telefone</span>
+            <p class="mt-2 text-xl font-bold text-white">(21) 96659-1457</p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a href="https://wa.me/5521966591457?text=Ol%C3%A1!%20Vim%20pelo%20site%20inouat.com.br%20e%20gostaria%20de%20agendar%20um%20papo." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-violet-500">
+                <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+                Chamar no WhatsApp
+              </a>
+              <button id="copy-phone-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-gray-200 hover:bg-white/10">
+                <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+                Copiar número
+              </button>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-6">
+            <span class="text-xs font-semibold tracking-wider text-gray-400 uppercase">Redes &amp; Agendamento</span>
+            <p class="mt-2 text-xl font-bold text-white">@_inouat__</p>
+            <div class="mt-4 flex flex-wrap gap-2.5">
+              <a href="https://instagram.com/_inouat__" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-gray-200 hover:border-violet-400/50 hover:bg-white/10">
+                <i data-lucide="instagram" class="h-3.5 w-3.5 text-violet-400"></i>
+                Abrir Instagram
+              </a>
+              <button id="open-modal-footer" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-semibold text-white hover:bg-violet-600">
+                <i data-lucide="calendar-plus" class="h-3.5 w-3.5"></i>
+                Agendar papo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-gray-500 sm:flex-row">
+        <p>© <span id="current-year"></span> Inouat (inouat.com.br). Todos os direitos reservados.</p>
+        <p>Tecnologia, Inovação e Automação de Processos</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Agendar um Papo -->
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="glass relative w-full max-w-lg rounded-3xl p-6 shadow-2xl sm:p-8">
+      <button id="close-modal-btn" type="button" aria-label="Fechar janela" class="absolute top-5 right-5 rounded-lg p-1.5 text-gray-400 hover:bg-white/10 hover:text-white">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <span class="text-xs font-semibold tracking-widest text-violet-400 uppercase">Conversa Estratégica</span>
+      <h3 id="modal-title" class="mt-1 text-2xl font-bold text-white">Agendar um papo com a Inouat</h3>
+      <p class="mt-2 text-sm text-gray-400">
+        Preencha os dados abaixo para iniciar seu atendimento direto pelo WhatsApp com o contexto da sua necessidade.
+      </p>
+
+      <form id="schedule-form" class="mt-6 space-y-4">
+        <div>
+          <label for="lead-name" class="block text-xs font-medium text-gray-300">Seu nome</label>
+          <input id="lead-name" type="text" required placeholder="Ex: Carlos Eduardo" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07070c] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="lead-company" class="block text-xs font-medium text-gray-300">Empresa / Projeto</label>
+          <input id="lead-company" type="text" placeholder="Ex: Minha Empresa Ltda" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07070c] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none" />
+        </div>
+        <div>
+          <label for="lead-product" class="block text-xs font-medium text-gray-300">Solução de interesse</label>
+          <select id="lead-product" class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07070c] px-4 py-2.5 text-sm text-white focus:border-violet-500 focus:outline-none">
+            <option value="Jornada Inouat">Jornada Inouat (Site, IA WhatsApp/Chat, Vendas &amp; Mídia)</option>
+            <option value="Jornada Kaizen">Jornada Kaizen (Consultoria de Melhoria Contínua com IA)</option>
+            <option value="Plataforma / App">Plataforma / App (Tecnologia para escalar seu negócio)</option>
+            <option value="Projetos Estratégicos">Conhecer experiência e projetos estratégicos</option>
+          </select>
+        </div>
+        <div>
+          <label for="lead-note" class="block text-xs font-medium text-gray-300">Resumo rápido (opcional)</label>
+          <textarea id="lead-note" rows="2" placeholder="Conte em uma frase o que você quer destravar..." class="mt-1.5 w-full rounded-xl border border-white/15 bg-[#07070c] px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:border-violet-500 focus:outline-none"></textarea>
+        </div>
+        <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-600/30 transition hover:bg-violet-500">
+          <i data-lucide="send" class="h-4 w-4"></i>
+          Enviar e abrir WhatsApp (21) 96659-1457
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

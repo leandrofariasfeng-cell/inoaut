@@ -1,10 +1,10 @@
 const PRODUCTS = {
-      inouat: {
+      inoaut: {
         badge: 'Tração, Conversão & IA',
-        title: 'Jornada Inouat',
+        title: 'Jornada Inoaut',
         subtitle: 'Estrutura digital completa para atrair, atender e converter clientes no piloto automático.',
         image: 'assets/hero-automation.jpg',
-        alt: 'Visual Jornada Inouat automação e atendimento com IA',
+        alt: 'Visual Jornada Inoaut automação e atendimento com IA',
         features: [
           'Site moderno, rápido e focado em conversão',
           'Automações no atendimento com IA para WhatsApp e Chat',
@@ -32,7 +32,7 @@ const PRODUCTS = {
         title: 'Plataforma / App',
         subtitle: 'Transformamos a habilidade resolvedora de problemas da sua empresa em tecnologia escalável.',
         image: 'assets/plataforma-app.jpg',
-        alt: 'Visual Plataforma e App Inouat em camadas',
+        alt: 'Visual Plataforma e App Inoaut em camadas',
         features: [
           'Arquitetura sob medida para plataformas web e aplicativos',
           'Digitalização do seu diferencial competitivo em produto',
@@ -45,7 +45,7 @@ const PRODUCTS = {
 
     const DIAGNOSTIC_DATA = {
       vendas: {
-        title: 'Jornada Inouat',
+        title: 'Jornada Inoaut',
         desc: 'Ideal para acelerar captação e conversão: estruturamos seu site, posicionamento, mídia paga, scripts de venda e atendimento inteligente no WhatsApp e Chat.'
       },
       processos: {
@@ -73,7 +73,7 @@ const PRODUCTS = {
     }
 
     function renderProduct(key) {
-      const item = PRODUCTS[key] || PRODUCTS.inouat;
+      const item = PRODUCTS[key] || PRODUCTS.inoaut;
       const spotlight = document.getElementById('product-spotlight');
       spotlight.innerHTML = `
         <div class="grid items-center gap-8 lg:grid-cols-12">
@@ -120,7 +120,7 @@ const PRODUCTS = {
       document.getElementById('diag-title').textContent = info.title;
       document.getElementById('diag-desc').textContent = info.desc;
 
-      const msg = `Olá! Fiz o diagnóstico rápido no site inouat.com.br.\nSolução recomendada: ${info.title}\nMomento da operação: ${scale}\nGostaria de agendar um papo!`;
+      const msg = `Olá! Fiz o diagnóstico rápido no site inoaut.com.br.\nSolução recomendada: ${info.title}\nMomento da operação: ${scale}\nGostaria de agendar um papo!`;
       document.getElementById('diag-whatsapp-link').href = `https://wa.me/5521966591457?text=${encodeURIComponent(msg)}`;
     }
 
@@ -151,7 +151,7 @@ const PRODUCTS = {
       }
       document.getElementById('current-year').textContent = new Date().getFullYear();
 
-      renderProduct('inouat');
+      renderProduct('inoaut');
       updateDiagnostic();
 
       document.querySelectorAll('.product-tab').forEach(btn => {
@@ -190,6 +190,29 @@ const PRODUCTS = {
       });
 
       document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+      const privacyModal = document.getElementById('privacy-modal');
+      const openPrivacyBtn = document.getElementById('open-privacy-btn');
+      const closePrivacyBtn = document.getElementById('close-privacy-btn');
+      if (openPrivacyBtn && privacyModal) {
+        openPrivacyBtn.addEventListener('click', () => {
+          privacyModal.classList.remove('hidden');
+          privacyModal.classList.add('flex');
+        });
+      }
+      if (closePrivacyBtn && privacyModal) {
+        closePrivacyBtn.addEventListener('click', () => {
+          privacyModal.classList.add('hidden');
+          privacyModal.classList.remove('flex');
+        });
+      }
+      if (privacyModal) {
+        privacyModal.addEventListener('click', (e) => {
+          if (e.target.id === 'privacy-modal') {
+            privacyModal.classList.add('hidden');
+            privacyModal.classList.remove('flex');
+          }
+        });
+      }
       document.getElementById('schedule-modal').addEventListener('click', (e) => {
         if (e.target.id === 'schedule-modal') closeModal();
       });
@@ -200,11 +223,11 @@ const PRODUCTS = {
         const company = document.getElementById('lead-company').value.trim() || 'Não informada';
         const product = document.getElementById('lead-product').value;
         const note = document.getElementById('lead-note').value.trim() || 'Gostaria de mais detalhes.';
-        const text = `Olá, equipe Inouat! Meu nome é ${name} (${company}).\nTenho interesse em: ${product}.\nDetalhes: ${note}`;
+        const text = `Olá, equipe Inoaut! Meu nome é ${name} (${company}).\nTenho interesse em: ${product}.\nDetalhes: ${note}`;
         const url = `https://wa.me/5521966591457?text=${encodeURIComponent(text)}`;
         window.open(url, '_blank', 'noopener,noreferrer');
         closeModal();
-        showToast('Redirecionando para o WhatsApp da Inouat!');
+        showToast('Redirecionando para o WhatsApp da Inoaut!');
       });
 
       document.getElementById('copy-phone-btn').addEventListener('click', async () => {

@@ -1,13 +1,16 @@
-Inouat — Site Institucional (inouat.com.br)
-=========================================
+Inoaut — Site Institucional (inoaut.com.br)
+========================================
 
-Estrutura da pasta pronta para hospedagem:
+Arquivos prontos para publicação no GitHub Pages ou hospedagem tradicional:
 - index.html          (Página principal)
 - css/styles.css      (Estilos customizados)
-- js/app.js           (Interatividade: abas de soluções, diagnóstico IA e modal de agendamento)
-- assets/             (Logo oficial e imagens do site)
+- js/app.js           (Interatividade: abas, diagnóstico IA, modais de agendamento e LGPD)
+- assets/             (Logo oficial e imagens)
+- CNAME               (Domínio customizado inoaut.com.br para GitHub Pages)
+- robots.txt          (Indexação para buscadores)
+- sitemap.xml         (Mapa do site para buscadores)
 
-Como publicar:
-1. Extraia o conteúdo desta pasta.
-2. Envie todos os arquivos e subpastas (index.html, css/, js/, assets/) para a pasta raiz do seu servidor (ex: public_html no cPanel/Hostinger, ou arraste a pasta na Vercel/Netlify).
-3. Aponte o domínio inouat.com.br para o servidor.
+Segurança e HTTPS (cadeado nos navegadores):
+1. Envie todos os arquivos de dentro desta pasta para a raiz do repositório no GitHub.
+2. Em Settings > Pages, ative o branch main (/ root) e confirme o Custom domain: inoaut.com.br.
+3. Após o DNS propagar, marque a opção "Enforce HTTPS" em Settings > Pages para emitir o certificado SSL gratuito.
